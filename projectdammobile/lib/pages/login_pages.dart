@@ -51,8 +51,9 @@ class _LoginPageState extends State<LoginPages>{
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.lock_outline,size: 80,
-                  color: Colors.white),
+                  Image.asset('assets/images/logo.png',
+                  height: 120,
+                  fit: BoxFit.contain,),
                   const SizedBox(height: 16),
                   const Text(
                     
