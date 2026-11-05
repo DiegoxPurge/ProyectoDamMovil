@@ -8,6 +8,8 @@ class LoginPages extends StatefulWidget{
 
 }
 
+bool _botonAmarillo = false;
+
 class _LoginPageState extends State<LoginPages>{
   final _formKey = GlobalKey<FormState>();
   final _dniController = TextEditingController();
@@ -21,13 +23,19 @@ class _LoginPageState extends State<LoginPages>{
     super.dispose();
   }
 
-  void _iniciarSesion(){
-    if(_formKey.currentState!.validate()){
+ Future<void> _iniciarSesion() async {
+  setState(() => _botonAmarillo = true);
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Datos correctos')),
-      );
-    }
+  if (_formKey.currentState!.validate()) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Datos correctos')),
+    );
+  }
+
+  await Future.delayed(const Duration(seconds: 1));
+
+  if (!mounted) return;
+  setState(() => _botonAmarillo = false);
   }
 
   @override
@@ -43,20 +51,30 @@ class _LoginPageState extends State<LoginPages>{
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.lock_outline,size: 80),
+                  const Icon(Icons.lock_outline,size: 80,
+                  color: Colors.white),
                   const SizedBox(height: 16),
                   const Text(
-                    'Iniciar Sesion',
+                    
+                    'Acceso a Profesor',
                     style: TextStyle(fontSize: 28,
-                    fontWeight: FontWeight.bold),
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white),
+                    
+                    
                   ),
                   const SizedBox(height: 32),
+
+                
+                
 
                   TextFormField(
                     controller: _dniController,
                     keyboardType: TextInputType.text,
                     decoration: const InputDecoration(
                       labelText: 'Codigo',
+                      labelStyle: TextStyle(color: Colors.white),
+                      floatingLabelStyle: TextStyle(color: Colors.white),
                       border: OutlineInputBorder(),
                     ),
                     validator: (value){
@@ -68,12 +86,24 @@ class _LoginPageState extends State<LoginPages>{
                   ),
                   const SizedBox(height: 16),
 
+
+                  
+
                   TextFormField(
                     controller: _passwordController,
                     obscureText: _ocultarPassword,
+                    style: const TextStyle(color: Colors.white),
+                    cursorColor: Colors.white,
                     decoration: InputDecoration(
                       labelText: 'Contraseña',
+                      labelStyle: TextStyle(color: Colors.white),
                       border: const OutlineInputBorder(),
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.white),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.white, width: 2),
+                      ),
                     ),
                     validator: (value){
                       if (value == null || value.isEmpty){
@@ -92,6 +122,11 @@ class _LoginPageState extends State<LoginPages>{
                     height: 48,
                     child: FilledButton(
                       onPressed: _iniciarSesion,
+                      style: FilledButton.styleFrom(
+                        backgroundColor:  _botonAmarillo ? const Color.fromARGB(255, 240, 145, 4) : Colors.deepPurple,
+                        foregroundColor: _botonAmarillo ? Colors.black : Colors.white,
+                        
+                      ),
                       child: const Text('Entrar'),
                     ),
                   ),
