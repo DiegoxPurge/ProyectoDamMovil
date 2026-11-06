@@ -41,7 +41,7 @@ class _LoginPageState extends State<LoginPages>{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: const Color.fromARGB(228, 0, 0, 0),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -51,7 +51,7 @@ class _LoginPageState extends State<LoginPages>{
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Image.asset('assets/images/logo.png',
+                  Image.asset('assets/images/logete.png',
                   height: 120,
                   fit: BoxFit.contain,),
                   const SizedBox(height: 16),
@@ -61,13 +61,17 @@ class _LoginPageState extends State<LoginPages>{
                     style: TextStyle(fontSize: 28,
                     fontWeight: FontWeight.bold,
                     color: Colors.white),
-                    
-                    
+                  
+                  ),
+                  const Text(
+                                      'Accede con codigo y contraseña',
+                                      style: TextStyle(fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                      color: Color.fromARGB(255, 158, 154, 154),
+                                    ),
                   ),
                   const SizedBox(height: 32),
-
-                
-                
+                  
 
                   TextFormField(
                     controller: _dniController,
