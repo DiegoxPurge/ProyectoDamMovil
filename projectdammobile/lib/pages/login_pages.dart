@@ -58,7 +58,7 @@ class _LoginPageState extends State<LoginPages>{
                   const Text(
                     
                     'Acceso a Profesor',
-                    style: TextStyle(fontSize: 28,
+                    style: TextStyle(fontSize: 24,
                     fontWeight: FontWeight.bold,
                     color: Colors.white),
                   
@@ -75,12 +75,19 @@ class _LoginPageState extends State<LoginPages>{
 
                   TextFormField(
                     controller: _dniController,
+                    style: const TextStyle(color: Colors.white),
                     keyboardType: TextInputType.text,
                     decoration: const InputDecoration(
                       labelText: 'Codigo',
                       labelStyle: TextStyle(color: Colors.white),
                       floatingLabelStyle: TextStyle(color: Colors.white),
-                      border: OutlineInputBorder(),
+                      border: const OutlineInputBorder(),
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.white),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.white)
+                      )
                     ),
                     validator: (value){
                       if(value == null || value.trim().isEmpty){
@@ -89,7 +96,7 @@ class _LoginPageState extends State<LoginPages>{
                       return null;
                     },
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
 
 
                   
@@ -120,7 +127,7 @@ class _LoginPageState extends State<LoginPages>{
                       return null;
                     },
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 20),
 
                   SizedBox(
                     width: double.infinity,

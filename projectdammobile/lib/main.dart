@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'pages/login_pages.dart';
+import 'package:projectdammobile/pages/splash_screen.dart';
+import 'package:projectdammobile/pages/login_pages.dart';
 
 void main() {
   runApp(const MyApp());
@@ -17,7 +18,7 @@ class MyApp extends StatelessWidget {
         colorSchemeSeed: Colors.blue,
         useMaterial3: true,
       ),
-      home: const LoginPages(),
+      home: const SplashScreen(),
     );
   }
 }  
