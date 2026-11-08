@@ -116,6 +116,17 @@ class _LoginPageState extends State<LoginPages>{
                       focusedBorder: OutlineInputBorder(
                         borderSide: BorderSide(color: Colors.white, width: 2),
                       ),
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _ocultarPassword ? Icons.visibility_off : Icons.visibility,
+                          color: Colors.white,
+                        ),
+                        onPressed: (){
+                          setState(() {
+                            _ocultarPassword = !_ocultarPassword;
+                          });
+                        },
+                      )
                     ),
                     validator: (value){
                       if (value == null || value.isEmpty){
