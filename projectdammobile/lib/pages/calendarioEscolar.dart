@@ -1,7 +1,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:projectdammobile/pages/login_pages.dart';
-import 'package:projectdammobile/pages/splash_screen.dart';
 
 class CalendarioEscolar extends StatefulWidget {
   const CalendarioEscolar({super.key});
@@ -29,19 +28,23 @@ class _CalendarioEscolarState extends State<CalendarioEscolar> {
           foregroundColor: Colors.white,
           alignment: Alignment.centerLeft,
           padding: const EdgeInsets.symmetric(horizontal: 16),
-
-          //Esta parte para el borde de los botones
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
-            //Colores a los bordes y ancho de borde
-            side: BorderSide(color: Colors.deepPurple, width: 2),
-          )
+            side: const BorderSide(
+              color: Colors.deepPurple,
+              width: 2,
+            ),
+          ),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             if (icono != null) ...[
-              Icon(icono, size: 28, color: const Color.fromARGB(255, 120, 77, 194),),
+              Icon(
+                icono,
+                size: 28,
+                color: const Color.fromARGB(255, 120, 77, 194),
+              ),
               const SizedBox(width: 12),
             ],
             Expanded(
@@ -173,44 +176,8 @@ class _CalendarioEscolarState extends State<CalendarioEscolar> {
           ),
         ],
       ),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _botonVisualizar(
-                  'SELECCIONAR DÍAS',
-                  () {},
-                  subtexto: 'Gestiona tus dias moscosos',
-                  icono: Icons.touch_app,
-                ),
-                const SizedBox(height: 16),
-                _botonVisualizar(
-                  'SOLICITUDES',
-                  () {},
-                  subtexto: 'Accede y gestiona tus peticiones',
-                  icono: Icons.description,
-                ),
-                const SizedBox(height: 16),
-                _botonVisualizar(
-                  'CALENDARIO ESCOLAR',
-                  () {},
-                  subtexto: 'Visualiza el calendario escolar',
-                  icono: Icons.calendar_month,
-                ),
-                const SizedBox(height: 16),
-                _botonVisualizar(
-                  'DATOS DEL CENTRO',
-                  () {},
-                  subtexto: 'Revisa los datos de tu centro',
-                  icono: Icons.attach_file,
-                ),
-              ],
-            ),
-          ),
-        ),
+      body: const SafeArea(
+        child: SizedBox.expand(),
       ),
     );
   }
