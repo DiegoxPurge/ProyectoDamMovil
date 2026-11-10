@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:projectdammobile/pages/calendarioEscolar.dart';
 import 'package:projectdammobile/pages/login_pages.dart';
 
 class HomePages extends StatefulWidget {
@@ -182,7 +183,12 @@ final String nombreUsuario = 'Pepe Reina';
                 _botonVisualizar(
                   'CALENDARIO ESCOLAR',
                   () {
-                    
+
+                    //Esto para pasar de una pagina a otra.
+
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => CalendarioEscolar()));
                   },
                   subtexto: 'Visualiza el calendario escolar',
                   icono: Icons.calendar_month,

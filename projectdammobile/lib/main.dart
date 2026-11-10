@@ -20,7 +20,7 @@ class MyApp extends StatelessWidget {
         colorSchemeSeed: Colors.blue,
         useMaterial3: true,
       ),
-      home: const CalendarioEscolar(),
+      home: const HomePages(),
     );
   }
 }  

@@ -1,8 +1,5 @@
-
 import 'package:flutter/material.dart';
 import 'package:projectdammobile/pages/login_pages.dart';
-
-
 import 'package:flutter_calenders/flutter_calenders.dart';
 
 class CalendarioEscolar extends StatefulWidget {
@@ -15,66 +12,164 @@ class CalendarioEscolar extends StatefulWidget {
 class _CalendarioEscolarState extends State<CalendarioEscolar> {
   final String nombreUsuario = 'Pepe Reina';
 
-  Widget _botonVisualizar(
-    String texto,
-    VoidCallback onPressed, {
-    String? subtexto,
-    IconData? icono,
-  }) {
-    return SizedBox(
-      width: double.infinity,
-      height: 80,
-      child: FilledButton(
-        onPressed: onPressed,
-        style: FilledButton.styleFrom(
-          backgroundColor: const Color.fromARGB(127, 104, 58, 183),
-          foregroundColor: Colors.white,
-          alignment: Alignment.centerLeft,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-            side: const BorderSide(
-              color: Colors.deepPurple,
-              width: 2,
-            ),
-          ),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            if (icono != null) ...[
-              Icon(
-                icono,
-                size: 28,
-                color: const Color.fromARGB(255, 120, 77, 194),
-              ),
-              const SizedBox(width: 12),
-            ],
-            Expanded(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    texto,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  if (subtexto != null)
-                    Text(
-                      subtexto,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.normal,
-                      ),
-                    ),
-                ],
-              ),
-            ),
+  // ---------- COLORES DE LA LEYENDA ----------
+  static const _cVacances = Colors.deepPurple;
+  static const _cLocals = Colors.amber;
+  static const _cIniciFi = Colors.lightGreenAccent;
+  static const _cPaelles = Colors.orange;
+  static const _cMercat = Colors.green;
+  static const _cEvalEso = Colors.redAccent;
+  static const _cEval2Bat = Colors.purpleAccent;
+  static const _cNoLectius = Colors.grey;
+
+  // Genera todos los días entre dos fechas (ambas incluidas)
+  List<DateTime> _rango(DateTime inicio, DateTime fin) {
+    final dias = <DateTime>[];
+    for (var d = inicio;
+        !d.isAfter(fin);
+        d = DateTime(d.year, d.month, d.day + 1)) {
+      dias.add(d);
+    }
+    return dias;
+  }
+
+  // ---------- EVENTOS DEL CALENDARIO ESCOLAR 2026-2027 ----------
+  List<Event> get _eventos => [
+        Event(
+          eventName: 'Vacances i festius',
+          color: _cVacances,
+          dates: [
+            DateTime(2026, 10, 9),
+            DateTime(2026, 10, 12),
+            DateTime(2026, 12, 8),
+            ..._rango(DateTime(2026, 12, 21), DateTime(2026, 12, 31)),
+            ..._rango(DateTime(2027, 1, 1), DateTime(2027, 1, 6)),
+            DateTime(2027, 3, 19),
+            ..._rango(DateTime(2027, 3, 25), DateTime(2027, 4, 5)),
           ],
         ),
+        Event(
+          eventName: 'Festius locals',
+          color: _cLocals,
+          dates: [
+            DateTime(2026, 9, 29),
+            DateTime(2026, 12, 7),
+            DateTime(2027, 2, 19),
+            DateTime(2027, 4, 30),
+          ],
+        ),
+        Event(
+          eventName: 'Inici i fi de curs',
+          color: _cIniciFi,
+          dates: [DateTime(2026, 9, 9), DateTime(2027, 6, 18)],
+        ),
+        Event(
+          eventName: 'Paelles',
+          color: _cPaelles,
+          dates: [DateTime(2027, 3, 24)],
+        ),
+        Event(
+          eventName: 'Mercat Solidari',
+          color: _cMercat,
+          dates: [DateTime(2027, 4, 29)],
+        ),
+        Event(
+          eventName: 'Avaluacions ESO i 1BAT',
+          color: _cEvalEso,
+          dates: [
+            ..._rango(DateTime(2026, 9, 21), DateTime(2026, 9, 24)),
+            DateTime(2026, 9, 28),
+            DateTime(2026, 9, 30),
+            DateTime(2026, 12, 9),
+            DateTime(2026, 12, 10),
+            ..._rango(DateTime(2026, 12, 14), DateTime(2026, 12, 16)),
+            ..._rango(DateTime(2027, 3, 15), DateTime(2027, 3, 17)),
+            DateTime(2027, 3, 22),
+            DateTime(2027, 3, 23),
+            DateTime(2027, 6, 9),
+            DateTime(2027, 6, 10),
+            ..._rango(DateTime(2027, 6, 14), DateTime(2027, 6, 16)),
+          ],
+        ),
+        Event(
+          eventName: 'Avaluacions 2BAT',
+          color: _cEval2Bat,
+          dates: [
+            DateTime(2026, 11, 24),
+            DateTime(2027, 3, 4),
+            DateTime(2027, 5, 18),
+          ],
+        ),
+        Event(
+          eventName: 'Laborables no lectius',
+          color: _cNoLectius,
+          dates: [
+            ..._rango(DateTime(2026, 9, 1), DateTime(2026, 9, 4)),
+            DateTime(2026, 9, 7),
+            DateTime(2026, 9, 8),
+            ..._rango(DateTime(2027, 6, 21), DateTime(2027, 6, 25)),
+            ..._rango(DateTime(2027, 6, 28), DateTime(2027, 6, 30)),
+            ..._rango(DateTime(2027, 7, 1), DateTime(2027, 7, 2)),
+            ..._rango(DateTime(2027, 7, 5), DateTime(2027, 7, 9)),
+            ..._rango(DateTime(2027, 7, 12), DateTime(2027, 7, 16)),
+            ..._rango(DateTime(2027, 7, 19), DateTime(2027, 7, 23)),
+            ..._rango(DateTime(2027, 7, 26), DateTime(2027, 7, 30)),
+          ],
+        ),
+      ];
+
+  // ---------- LEYENDA ----------
+  Widget _itemLeyenda(Color color, String texto, {bool cuadrado = false}) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 16,
+          height: 16,
+          decoration: BoxDecoration(
+            color: color,
+            shape: cuadrado ? BoxShape.rectangle : BoxShape.circle,
+            borderRadius: cuadrado ? BorderRadius.circular(3) : null,
+          ),
+        ),
+        const SizedBox(width: 8),
+        Text(
+          texto,
+          style: const TextStyle(color: Colors.white, fontSize: 13),
+        ),
+      ],
+    );
+  }
+
+  Widget _leyenda() {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.symmetric(horizontal: 10),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: .05),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.deepPurple, width: 2),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _itemLeyenda(_cVacances, 'Vacances i festius'),
+          const SizedBox(height: 8),
+          _itemLeyenda(_cLocals, 'Festius locals'),
+          const SizedBox(height: 8),
+          _itemLeyenda(_cIniciFi, 'Inici i fi de curs'),
+          const SizedBox(height: 8),
+          _itemLeyenda(_cPaelles, 'Paelles'),
+          const SizedBox(height: 8),
+          _itemLeyenda(_cMercat, 'Mercat Solidari'),
+          const SizedBox(height: 8),
+          _itemLeyenda(_cEvalEso, 'Avaluacions ESO i 1BAT', cuadrado: true),
+          const SizedBox(height: 8),
+          _itemLeyenda(_cEval2Bat, 'Avaluacions 2BAT', cuadrado: true),
+          const SizedBox(height: 8),
+          _itemLeyenda(_cNoLectius, 'Laborables no lectius'),
+        ],
       ),
     );
   }
@@ -179,40 +274,49 @@ class _CalendarioEscolarState extends State<CalendarioEscolar> {
           ),
         ],
       ),
-           body: SafeArea(
-        child: Center(
-          child: EventBasedCalender(
-            margin: const EdgeInsets.symmetric(horizontal: 10),
-            padding: const EdgeInsets.all(10),
-            events: [
-              Event(
-                eventName: 'Examen',
-                dates: [DateTime(2026, 11, 12), DateTime(2026, 11, 13)],
-                color: Colors.green,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Column(
+            children: [
+              const Text(
+                'CALENDARI ESCOLAR 2026-2027',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-              Event(
-                eventName: 'Festivo',
-                dates: [DateTime(2026, 11, 20)],
-                color: Colors.orange,
+              const Text(
+                'IES Marcos Zaragoza',
+                style: TextStyle(color: Colors.white70, fontSize: 14),
               ),
+              const SizedBox(height: 16),
+              EventBasedCalender(
+                margin: const EdgeInsets.symmetric(horizontal: 10),
+                padding: const EdgeInsets.all(10),
+                events: _eventos,
+                primaryColor: const Color.fromARGB(255, 120, 77, 194),
+                backgroundColor: Colors.white.withValues(alpha: .05),
+                chooserColor: Colors.white,
+                startYear: 2026,
+                endYear: 2027,
+                currentMonthDateColor: Colors.white,
+                pastFutureMonthDateColor: Colors.white24,
+                isSelectedColor: Colors.amber,
+                isSelectedShow: true,
+                showEvent: false,
+                onDateTap: (date) {
+                  debugPrint(date.toString());
+                },
+              ),
+              const SizedBox(height: 20),
+              _leyenda(),
+              const SizedBox(height: 16),
             ],
-            primaryColor: const Color.fromARGB(255, 120, 77, 194),
-            backgroundColor: Colors.white.withValues(alpha: .05),
-            chooserColor: Colors.white,
-            endYear: 2028,
-            startYear: 2020,
-            currentMonthDateColor: Colors.white,
-            pastFutureMonthDateColor: Colors.white24,
-            isSelectedColor: Colors.amber,
-            isSelectedShow: true,
-            showEvent: true,
-            onDateTap: (date) {
-              print(date);
-            },
           ),
         ),
       ),
     );
-    
   }
 }
