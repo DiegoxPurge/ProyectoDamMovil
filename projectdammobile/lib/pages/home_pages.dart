@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:projectdammobile/pages/calendarioEscolar.dart';
 import 'package:projectdammobile/pages/login_pages.dart';
+import 'package:projectdammobile/pages/detallesUsuario_pages.dart';
 
 class HomePages extends StatefulWidget {
   const HomePages({super.key});
@@ -91,7 +92,9 @@ final String nombreUsuario = 'Pepe Reina';
             onSelected: (valor){
               switch(valor){
                 case 'Perfil':
-                //aqui tengo que poner el perfil cuando tenga perfilusuario
+                Navigator.push(context,
+                MaterialPageRoute(builder: (_) => const DetallesusuarioPages()),
+                );
                 break;
                 case 'Ajustes':
                 // hacer ajustes
