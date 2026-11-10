@@ -2,6 +2,9 @@
 import 'package:flutter/material.dart';
 import 'package:projectdammobile/pages/login_pages.dart';
 
+
+import 'package:flutter_calenders/flutter_calenders.dart';
+
 class CalendarioEscolar extends StatefulWidget {
   const CalendarioEscolar({super.key});
 
@@ -176,9 +179,40 @@ class _CalendarioEscolarState extends State<CalendarioEscolar> {
           ),
         ],
       ),
-      body: const SafeArea(
-        child: SizedBox.expand(),
+           body: SafeArea(
+        child: Center(
+          child: EventBasedCalender(
+            margin: const EdgeInsets.symmetric(horizontal: 10),
+            padding: const EdgeInsets.all(10),
+            events: [
+              Event(
+                eventName: 'Examen',
+                dates: [DateTime(2026, 11, 12), DateTime(2026, 11, 13)],
+                color: Colors.green,
+              ),
+              Event(
+                eventName: 'Festivo',
+                dates: [DateTime(2026, 11, 20)],
+                color: Colors.orange,
+              ),
+            ],
+            primaryColor: const Color.fromARGB(255, 120, 77, 194),
+            backgroundColor: Colors.white.withValues(alpha: .05),
+            chooserColor: Colors.white,
+            endYear: 2028,
+            startYear: 2020,
+            currentMonthDateColor: Colors.white,
+            pastFutureMonthDateColor: Colors.white24,
+            isSelectedColor: Colors.amber,
+            isSelectedShow: true,
+            showEvent: true,
+            onDateTap: (date) {
+              print(date);
+            },
+          ),
+        ),
       ),
     );
+    
   }
 }
