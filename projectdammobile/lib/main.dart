@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:projectdammobile/pages/calendarioEscolar.dart';
+import 'package:projectdammobile/pages/detallesUsuario_pages.dart';
 import 'package:projectdammobile/pages/home_pages.dart';
 import 'package:projectdammobile/pages/splash_screen.dart';
 import 'package:projectdammobile/pages/login_pages.dart';
@@ -20,7 +21,7 @@ class MyApp extends StatelessWidget {
         colorSchemeSeed: Colors.blue,
         useMaterial3: true,
       ),
-      home: const HomePages(),
+      home: const DetallesusuarioPages(),
     );
   }
 }  

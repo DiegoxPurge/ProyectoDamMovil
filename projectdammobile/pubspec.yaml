@@ -37,6 +37,8 @@ dependencies:
 
   flutter_calenders: ^0.0.7
 
+  http: ^1.6.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

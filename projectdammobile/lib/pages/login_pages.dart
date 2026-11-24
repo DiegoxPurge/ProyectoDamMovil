@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:projectdammobile/pages/home_pages.dart';
+import 'package:projectdammobile/services/auth_service.dart';
 
 class LoginPages extends StatefulWidget{
   const LoginPages({super.key});
@@ -8,34 +10,45 @@ class LoginPages extends StatefulWidget{
 
 }
 
-bool _botonAmarillo = false;
 
 class _LoginPageState extends State<LoginPages>{
   final _formKey = GlobalKey<FormState>();
-  final _dniController = TextEditingController();
+  final _codigoController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _ocultarPassword = true;
+  bool _botonAmarillo = false;
 
   @override
   void dispose(){
-    _dniController.dispose();
+    _codigoController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
  Future<void> _iniciarSesion() async {
+    if (!_formKey.currentState!.validate()) return;
+
   setState(() => _botonAmarillo = true);
 
-  if (_formKey.currentState!.validate()) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Datos correctos')),
+  try {
+    await AuthService().login(
+      _codigoController.text.trim(),
+      _passwordController.text,
     );
+
+    if (!mounted) return;
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => const HomePages()),
+    );
+  } catch (e) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
+    );
+  } finally {
+    if (mounted) setState(() => _botonAmarillo = false);
   }
-
-  await Future.delayed(const Duration(seconds: 1));
-
-  if (!mounted) return;
-  setState(() => _botonAmarillo = false);
   }
 
   @override
@@ -74,7 +87,7 @@ class _LoginPageState extends State<LoginPages>{
                   
 
                   TextFormField(
-                    controller: _dniController,
+                    controller: _codigoController,
                     style: const TextStyle(color: Colors.white),
                     keyboardType: TextInputType.text,
                     decoration: const InputDecoration(
@@ -131,9 +144,6 @@ class _LoginPageState extends State<LoginPages>{
                     validator: (value){
                       if (value == null || value.isEmpty){
                         return 'Escribe tu contraseña';
-                      }
-                      if(value.length < 6){
-                        return 'Minimo 6 caracteres';
                       }
                       return null;
                     },
