@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:projectdammobile/pages/home_pages.dart';
 import 'package:projectdammobile/services/auth_service.dart';
+import 'package:projectdammobile/services/sesion.dart';
 
 class LoginPages extends StatefulWidget{
   const LoginPages({super.key});
@@ -31,10 +32,11 @@ class _LoginPageState extends State<LoginPages>{
   setState(() => _botonAmarillo = true);
 
   try {
-    await AuthService().login(
+        final profesor = await AuthService().login(
       _codigoController.text.trim(),
       _passwordController.text,
     );
+    Sesion.profesor = profesor;
 
     if (!mounted) return;
     Navigator.pushReplacement(

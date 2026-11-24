@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:projectdammobile/pages/login_pages.dart';
+import 'package:projectdammobile/services/sesion.dart';
 
 class DetallesusuarioPages extends StatefulWidget {
   const DetallesusuarioPages({super.key});

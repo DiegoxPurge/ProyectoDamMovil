@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:projectdammobile/pages/calendarioEscolar.dart';
 import 'package:projectdammobile/pages/login_pages.dart';
 import 'package:projectdammobile/pages/detallesUsuario_pages.dart';
+import 'package:projectdammobile/services/sesion.dart';
 
 class HomePages extends StatefulWidget {
   const HomePages({super.key});
@@ -12,7 +13,7 @@ class HomePages extends StatefulWidget {
 
 class _HomePagesState extends State<HomePages> {
 
-final String nombreUsuario = 'Pepe Reina';
+String get nombreUsuario => Sesion.nombreCompleto;
 
 
   Widget _botonVisualizar(
@@ -100,9 +101,11 @@ final String nombreUsuario = 'Pepe Reina';
                 // hacer ajustes
                 break;
                 case 'Salir':
-                Navigator.pushAndRemoveUntil(context,
-                MaterialPageRoute(builder: (_) => const LoginPages()),
-                (route) => false,
+                Sesion.cerrar();
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (_) => const LoginPages()),
+                  (route) => false,
                 ); //Vuelve al login
                 break;
               }
