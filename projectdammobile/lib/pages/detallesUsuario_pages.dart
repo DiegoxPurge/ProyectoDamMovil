@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:projectdammobile/pages/login_pages.dart';
 import 'package:projectdammobile/services/sesion.dart';
+import 'package:projectdammobile/services/sesion.dart';
 
 class DetallesusuarioPages extends StatefulWidget {
   const DetallesusuarioPages({super.key});
@@ -10,7 +11,9 @@ class DetallesusuarioPages extends StatefulWidget {
 }
 
 class _DetallesUsuarioState extends State<DetallesusuarioPages> {
-  final String nombreUsuario = 'Pepe Reina';
+  String get nombreUsuario => Sesion.nombreCompleto;
+
+  String _dato(String clave) => '${Sesion.profesor?[clave] ?? ''}';
 
   Widget _inputUsuario({
     required String label,
@@ -142,16 +145,16 @@ class _DetallesUsuarioState extends State<DetallesusuarioPages> {
                   ),
                 ),
                 const SizedBox(height: 32),
-                _inputUsuario(label: 'Nombre', valor: 'Pepe', icono: Icons.account_circle),
-                _inputUsuario(label: 'Apellidos', valor: 'Reina', icono: Icons.badge),
-                _inputUsuario(label: 'Dni', valor: '64545685A', icono: Icons.account_balance),
-                _inputUsuario(label: 'CP', valor: '03500', icono: Icons.account_balance_sharp),
-                _inputUsuario(label: 'Localidad', valor: 'Benidorm', icono: Icons.add_business),
-                _inputUsuario(label: 'Telefono', valor: '670189522', icono: Icons.airport_shuttle_outlined),
-                _inputUsuario(label: 'Direccion', valor: 'AV. naanana 19', icono: Icons.accessibility_new_outlined),
-                _inputUsuario(label: 'Cuerpo', valor: 'Cuerpo', icono: Icons.badge),
-                _inputUsuario(label: 'Especialidad', valor: 'Base de Datos', icono: Icons.account_balance),
-                _inputUsuario(label: 'Departamento', valor: 'Informatica', icono: Icons.add_alert),
+                _inputUsuario(label: 'Nombre', valor: _dato('nombre'), icono: Icons.account_circle),
+                _inputUsuario(label: 'Apellidos', valor: _dato('apellidos'), icono: Icons.badge),
+                _inputUsuario(label: 'Dni', valor: _dato('dni'), icono: Icons.account_balance),
+                _inputUsuario(label: 'CP', valor: _dato('cp'), icono: Icons.account_balance_sharp),
+                _inputUsuario(label: 'Localidad', valor: _dato('localidad'), icono: Icons.add_business),
+                _inputUsuario(label: 'Telefono', valor: _dato('telefono'), icono: Icons.airport_shuttle_outlined),
+                _inputUsuario(label: 'Direccion', valor: _dato('direccion'), icono: Icons.accessibility_new_outlined),
+                _inputUsuario(label: 'Cuerpo', valor: _dato('cuerpo'), icono: Icons.badge),
+                _inputUsuario(label: 'Especialidad', valor: _dato('especialidad'), icono: Icons.account_balance),
+                _inputUsuario(label: 'Departamento', valor: _dato('departamento'), icono: Icons.add_alert),
               ],
             ),
           ),
