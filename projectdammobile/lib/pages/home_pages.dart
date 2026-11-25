@@ -3,6 +3,7 @@ import 'package:projectdammobile/pages/calendarioEscolar.dart';
 import 'package:projectdammobile/pages/login_pages.dart';
 import 'package:projectdammobile/pages/detallesUsuario_pages.dart';
 import 'package:projectdammobile/services/sesion.dart';
+import 'package:projectdammobile/pages/seleccionar_dias_pages.dart';
 
 class HomePages extends StatefulWidget {
   const HomePages({super.key});
@@ -172,6 +173,10 @@ String get nombreUsuario => Sesion.nombreCompleto;
                 _botonVisualizar(
                   'SELECCIONAR DÍAS',
                   () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_)=> const SeleccionarDiasPages()),
+                    );
                   },
                   subtexto: 'Gestiona tus dias moscosos',
                   icono: Icons.touch_app,
