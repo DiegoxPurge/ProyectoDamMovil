@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
         colorSchemeSeed: Colors.blue,
         useMaterial3: true,
       ),
-      home: const DetallesusuarioPages(),
+    home: const SplashScreen(),
     );
   }
 }  
