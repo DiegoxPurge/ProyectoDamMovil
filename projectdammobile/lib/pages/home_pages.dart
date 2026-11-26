@@ -4,6 +4,8 @@ import 'package:projectdammobile/pages/login_pages.dart';
 import 'package:projectdammobile/pages/detallesUsuario_pages.dart';
 import 'package:projectdammobile/services/sesion.dart';
 import 'package:projectdammobile/pages/seleccionar_dias_pages.dart';
+import 'package:projectdammobile/pages/solicitudes_pages.dart';
+import 'package:projectdammobile/widgets/barra_navegacion.dart';
 
 class HomePages extends StatefulWidget {
   const HomePages({super.key});
@@ -91,6 +93,7 @@ String get nombreUsuario => Sesion.nombreCompleto;
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8),
             ),
+            
             onSelected: (valor){
               switch(valor){
                 case 'Perfil':
@@ -185,7 +188,11 @@ String get nombreUsuario => Sesion.nombreCompleto;
                 _botonVisualizar(
                   'SOLICITUDES',
                   () {
-                    
+                  
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const SolicitudesPages()),
+                    );
                   },
                   subtexto: 'Accede y gestiona tus peticiones',
                   icono: Icons.description,
@@ -217,6 +224,8 @@ String get nombreUsuario => Sesion.nombreCompleto;
           ),
         ),
       ),
+      /*BARRA TAREAS */
+      bottomNavigationBar: const BarraNavegacion(actual: Seccion.inicio),
     );
   }
 }
