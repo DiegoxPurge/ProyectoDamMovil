@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:projectdammobile/services/tema.dart';
 import 'package:projectdammobile/pages/login_pages.dart';
 import 'package:projectdammobile/services/sesion.dart';
-import 'package:projectdammobile/services/sesion.dart';
+import 'package:projectdammobile/widgets/barra_navegacion.dart';
 
 class DetallesusuarioPages extends StatefulWidget {
   const DetallesusuarioPages({super.key});
@@ -25,10 +26,10 @@ class _DetallesUsuarioState extends State<DetallesusuarioPages> {
       child: TextFormField(
         initialValue: valor,
         textCapitalization: TextCapitalization.sentences,
-        style: const TextStyle(color: Colors.white),
+        style: TextStyle(color: context.texto),
         decoration: InputDecoration(
           labelText: label,
-          labelStyle: const TextStyle(color: Colors.white70),
+          labelStyle: TextStyle(color: context.textoSuave),
           prefixIcon: icono != null
               ? Icon(icono, color: const Color.fromARGB(255, 120, 77, 194))
               : null,
@@ -51,15 +52,14 @@ class _DetallesUsuarioState extends State<DetallesusuarioPages> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(228, 0, 0, 0),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white), // flecha de volver
+        iconTheme: IconThemeData(color: context.texto), // flecha de volver
         actions: [
           PopupMenuButton<String>(
             offset: const Offset(0, 48), // El menú
-            color: const Color.fromARGB(255, 30, 30, 30),
+            color: context.panel,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8),
             ),
@@ -77,14 +77,14 @@ class _DetallesUsuarioState extends State<DetallesusuarioPages> {
                   break;
               }
             },
-            itemBuilder: (context) => const [
+            itemBuilder: (context) => [
               PopupMenuItem(
                 value: 'Ajustes',
                 child: Row(
                   children: [
-                    Icon(Icons.settings, color: Colors.white70),
+                    Icon(Icons.settings, color: context.textoSuave),
                     SizedBox(width: 12),
-                    Text('Ajustes', style: TextStyle(color: Colors.white)),
+                    Text('Ajustes', style: TextStyle(color: context.texto)),
                   ],
                 ),
               ),
@@ -108,8 +108,8 @@ class _DetallesUsuarioState extends State<DetallesusuarioPages> {
                 children: [
                   Text(
                     nombreUsuario,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: context.texto,
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
                     ),
@@ -160,6 +160,7 @@ class _DetallesUsuarioState extends State<DetallesusuarioPages> {
           ),
         ),
       ),
+      bottomNavigationBar: const BarraNavegacion(actual: Seccion.inicio),
     );
   }
 }

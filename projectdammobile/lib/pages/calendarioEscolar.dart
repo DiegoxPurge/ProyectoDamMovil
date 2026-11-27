@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:projectdammobile/services/tema.dart';
 import 'package:projectdammobile/pages/login_pages.dart';
 import 'package:flutter_calenders/flutter_calenders.dart';
 import 'package:projectdammobile/services/sesion.dart';
+import 'package:projectdammobile/widgets/barra_navegacion.dart';
 
 class CalendarioEscolar extends StatefulWidget {
   const CalendarioEscolar({super.key});
@@ -136,7 +138,7 @@ class _CalendarioEscolarState extends State<CalendarioEscolar> {
         const SizedBox(width: 8),
         Text(
           texto,
-          style: const TextStyle(color: Colors.white, fontSize: 13),
+          style: TextStyle(color: context.texto, fontSize: 13),
         ),
       ],
     );
@@ -148,7 +150,7 @@ class _CalendarioEscolarState extends State<CalendarioEscolar> {
       margin: const EdgeInsets.symmetric(horizontal: 10),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: .05),
+        color: context.texto.withValues(alpha: .05),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: Colors.deepPurple, width: 2),
       ),
@@ -178,14 +180,13 @@ class _CalendarioEscolarState extends State<CalendarioEscolar> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(228, 0, 0, 0),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
           PopupMenuButton<String>(
             offset: const Offset(0, 48),
-            color: const Color.fromARGB(255, 30, 30, 30),
+            color: context.panel,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8),
             ),
@@ -210,16 +211,16 @@ class _CalendarioEscolarState extends State<CalendarioEscolar> {
                   break;
               }
             },
-            itemBuilder: (context) => const [
+            itemBuilder: (context) => [
               PopupMenuItem(
                 value: 'Perfil',
                 child: Row(
                   children: [
-                    Icon(Icons.person_4, color: Colors.white),
+                    Icon(Icons.person_4, color: context.texto),
                     SizedBox(width: 12),
                     Text(
                       'Mi perfil',
-                      style: TextStyle(color: Colors.white),
+                      style: TextStyle(color: context.texto),
                     ),
                   ],
                 ),
@@ -228,11 +229,11 @@ class _CalendarioEscolarState extends State<CalendarioEscolar> {
                 value: 'Ajustes',
                 child: Row(
                   children: [
-                    Icon(Icons.settings, color: Colors.white),
+                    Icon(Icons.settings, color: context.texto),
                     SizedBox(width: 12),
                     Text(
                       'Ajustes',
-                      style: TextStyle(color: Colors.white),
+                      style: TextStyle(color: context.texto),
                     ),
                   ],
                 ),
@@ -257,8 +258,8 @@ class _CalendarioEscolarState extends State<CalendarioEscolar> {
                 children: [
                   Text(
                     nombreUsuario,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: context.texto,
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
                     ),
@@ -280,17 +281,17 @@ class _CalendarioEscolarState extends State<CalendarioEscolar> {
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: Column(
             children: [
-              const Text(
+              Text(
                 'CALENDARI ESCOLAR 2026-2027',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: context.texto,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              const Text(
+              Text(
                 'IES Marcos Zaragoza',
-                style: TextStyle(color: Colors.white70, fontSize: 14),
+                style: TextStyle(color: context.textoSuave, fontSize: 14),
               ),
               const SizedBox(height: 16),
               EventBasedCalender(
@@ -298,12 +299,12 @@ class _CalendarioEscolarState extends State<CalendarioEscolar> {
                 padding: const EdgeInsets.all(10),
                 events: _eventos,
                 primaryColor: const Color.fromARGB(255, 120, 77, 194),
-                backgroundColor: Colors.white.withValues(alpha: .05),
-                chooserColor: Colors.white,
+                backgroundColor: context.texto.withValues(alpha: .05),
+                chooserColor: context.texto,
                 startYear: 2026,
                 endYear: 2027,
-                currentMonthDateColor: Colors.white,
-                pastFutureMonthDateColor: Colors.white24,
+                currentMonthDateColor: context.texto,
+                pastFutureMonthDateColor: context.texto.withValues(alpha: .25),
                 isSelectedColor: Colors.amber,
                 isSelectedShow: true,
                 showEvent: false,
@@ -317,7 +318,9 @@ class _CalendarioEscolarState extends State<CalendarioEscolar> {
             ],
           ),
         ),
+        
       ),
+      bottomNavigationBar: const BarraNavegacion(actual: Seccion.inicio),
     );
   }
 }

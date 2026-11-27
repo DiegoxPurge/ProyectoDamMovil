@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:projectdammobile/services/tema.dart';
 import 'package:projectdammobile/widgets/barra_navegacion.dart';
 
 class SolicitudesPages extends StatelessWidget{
@@ -7,14 +8,13 @@ class SolicitudesPages extends StatelessWidget{
   @override 
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(228, 0, 0, 0),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
-        title: const Text(
+        iconTheme: IconThemeData(color: context.texto),
+        title: Text(
           'SOLICITUDES',
-          style: TextStyle(color: Colors.white54),
+          style: TextStyle(color: context.textoSuave),
         ),
       ),
       bottomNavigationBar: const BarraNavegacion(actual: Seccion.solicitudes),

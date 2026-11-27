@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:projectdammobile/pages/home_pages.dart';
 import 'package:projectdammobile/pages/clases_pages.dart';
 import 'package:projectdammobile/pages/solicitudes_pages.dart';
+import 'package:projectdammobile/services/tema.dart';
 
 enum Seccion { inicio, clases, solicitudes }
 
@@ -31,9 +32,8 @@ class BarraNavegacion extends StatelessWidget {
   }
 
   void _ir(BuildContext context, Seccion destino) {
-    if (destino == actual) return;
-
     if (destino == Seccion.inicio) {
+      if (actual == Seccion.inicio && !Navigator.canPop(context)) return;
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(builder: (_) => const HomePages()),
@@ -41,6 +41,8 @@ class BarraNavegacion extends StatelessWidget {
       );
       return;
     }
+
+    if (destino == actual) return;
 
     final Widget pagina = destino == Seccion.clases
         ? const ClasesPages()
@@ -56,18 +58,14 @@ class BarraNavegacion extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final secciones = actual == Seccion.inicio
-        ? [Seccion.inicio, Seccion.clases]
-        : Seccion.values;
-
     return BottomNavigationBar(
       type: BottomNavigationBarType.fixed,
-      backgroundColor: const Color.fromARGB(255, 30, 30, 30),
+      backgroundColor: context.panel,
       selectedItemColor: const Color.fromARGB(255, 160, 120, 230),
-      unselectedItemColor: Colors.white54,
-      currentIndex: secciones.indexOf(actual),
-      onTap: (i) => _ir(context, secciones[i]),
-      items: [for (final s in secciones) _item(s)],
+      unselectedItemColor: context.textoSuave,
+      currentIndex: Seccion.values.indexOf(actual),
+      onTap: (i) => _ir(context, Seccion.values[i]),
+      items: [for (final s in Seccion.values) _item(s)],
     );
   }
 }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:projectdammobile/services/tema.dart';
+import 'package:projectdammobile/widgets/barra_navegacion.dart';
 
 class SeleccionarDiasPages extends StatefulWidget {
   const SeleccionarDiasPages({super.key});
@@ -73,7 +75,9 @@ class _SeleccionarDiasPagesState extends State<SeleccionarDiasPages> {
         child: Text(
           '$numero',
           style: TextStyle(
-            color: pasado ? Colors.white24 : Colors.white,
+            color: seleccionado
+                ? Colors.white
+                : (pasado ? context.texto.withValues(alpha: .25) : context.texto),
             fontWeight: seleccionado ? FontWeight.bold : FontWeight.normal,
           ),
         ),
@@ -89,7 +93,7 @@ class _SeleccionarDiasPagesState extends State<SeleccionarDiasPages> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: .05),
+        color: context.texto.withValues(alpha: .05),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: Colors.deepPurple, width: 2),
       ),
@@ -101,13 +105,13 @@ class _SeleccionarDiasPagesState extends State<SeleccionarDiasPages> {
               IconButton(
                 onPressed: _puedeIrAtras ? () => _cambiarMes(-1) : null,
                 icon: const Icon(Icons.chevron_left),
-                color: Colors.white,
-                disabledColor: Colors.white24,
+                color: context.texto,
+                disabledColor: context.texto.withValues(alpha: .25),
               ),
               Text(
                 '${_meses[_mesVisible.month - 1]} ${_mesVisible.year}',
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: context.texto,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
@@ -115,7 +119,7 @@ class _SeleccionarDiasPagesState extends State<SeleccionarDiasPages> {
               IconButton(
                 onPressed: () => _cambiarMes(1),
                 icon: const Icon(Icons.chevron_right),
-                color: Colors.white,
+                color: context.texto,
               ),
             ],
           ),
@@ -128,8 +132,8 @@ class _SeleccionarDiasPagesState extends State<SeleccionarDiasPages> {
                 Center(
                   child: Text(
                     d,
-                    style: const TextStyle(
-                      color: Colors.white70,
+                    style: TextStyle(
+                      color: context.textoSuave,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -148,14 +152,13 @@ class _SeleccionarDiasPagesState extends State<SeleccionarDiasPages> {
     final ordenados = _seleccionados.toList()..sort();
 
     return Scaffold(
-      backgroundColor: const Color.fromARGB(228, 0, 0, 0),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
-        title: const Text(
+        iconTheme: IconThemeData(color: context.texto),
+        title: Text(
           'SELECCIONAR DÍAS',
-          style: TextStyle(color: Colors.white, fontSize: 18),
+          style: TextStyle(color: context.texto, fontSize: 18),
         ),
       ),
       body: SafeArea(
@@ -172,17 +175,17 @@ class _SeleccionarDiasPagesState extends State<SeleccionarDiasPages> {
                       const SizedBox(height: 20),
                       Text(
                         'Días seleccionados (${ordenados.length})',
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: context.texto,
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const SizedBox(height: 8),
                       if (ordenados.isEmpty)
-                        const Text(
+                        Text(
                           'Toca un día del calendario para seleccionarlo',
-                          style: TextStyle(color: Colors.white54),
+                          style: TextStyle(color: context.textoSuave),
                         )
                       else
                         Wrap(
@@ -220,6 +223,7 @@ class _SeleccionarDiasPagesState extends State<SeleccionarDiasPages> {
           ),
         ),
       ),
+      bottomNavigationBar: const BarraNavegacion(actual: Seccion.inicio),
     );
   }
 }

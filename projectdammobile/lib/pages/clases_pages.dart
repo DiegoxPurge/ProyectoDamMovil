@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:projectdammobile/services/tema.dart';
 import 'package:projectdammobile/pages/horarios_tab.dart';
 import 'package:projectdammobile/widgets/barra_navegacion.dart';
 
@@ -8,14 +9,13 @@ class ClasesPages extends StatelessWidget{
   @override
   Widget build(BuildContext context){
     return Scaffold(
-      backgroundColor: const Color.fromARGB(228, 0, 0, 0),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
-        title: const Text(
+        iconTheme: IconThemeData(color: context.texto),
+        title: Text(
           'MIS CLASES',
-          style: TextStyle(color: Colors.white,fontSize: 18),
+          style: TextStyle(color: context.texto, fontSize: 18),
         ),
       ),
       body: const SafeArea(child: HorariosTab()),

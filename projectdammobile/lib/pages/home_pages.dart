@@ -6,6 +6,7 @@ import 'package:projectdammobile/services/sesion.dart';
 import 'package:projectdammobile/pages/seleccionar_dias_pages.dart';
 import 'package:projectdammobile/pages/solicitudes_pages.dart';
 import 'package:projectdammobile/widgets/barra_navegacion.dart';
+import 'package:projectdammobile/services/tema.dart';
 
 class HomePages extends StatefulWidget {
   const HomePages({super.key});
@@ -32,7 +33,7 @@ String get nombreUsuario => Sesion.nombreCompleto;
         onPressed: onPressed,
         style: FilledButton.styleFrom(
           backgroundColor: const Color.fromARGB(127, 104, 58, 183),
-          foregroundColor: Colors.white,
+          foregroundColor: context.texto,
           alignment: Alignment.centerLeft,
           padding: const EdgeInsets.symmetric(horizontal: 16),
 
@@ -82,14 +83,21 @@ String get nombreUsuario => Sesion.nombreCompleto;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(228, 0, 0, 0),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
+            IconButton(
+              icon: Icon(
+                context.esOscuro ? Icons.light_mode : Icons.dark_mode,
+                color: context.texto,
+              ),
+              tooltip: context.esOscuro ? 'Modo día' : 'Modo noche',
+              onPressed: Tema.alternar,
+            ),
           PopupMenuButton<String>(
             offset: const Offset(0, 48), //El menu
-            color: const Color.fromARGB(255, 30, 30, 30),
+            color: context.panel,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8),
             ),
@@ -114,14 +122,14 @@ String get nombreUsuario => Sesion.nombreCompleto;
                 break;
               }
             },
-            itemBuilder: (context) => const[
+            itemBuilder: (context) => [
               PopupMenuItem(
                 value: 'Perfil',
                 child: Row(
                   children: [
-                    Icon(Icons.person_4, color: Colors.white),
+                    Icon(Icons.person_4, color: context.texto),
                     SizedBox(width: 12),
-                    Text('Mi perfil', style: TextStyle(color: Colors.white)),
+                    Text('Mi perfil', style: TextStyle(color: context.texto)),
                   ],
                 ),
               ),
@@ -129,9 +137,9 @@ String get nombreUsuario => Sesion.nombreCompleto;
                 value: 'Ajustes',
                 child: Row(
                   children: [
-                    Icon(Icons.settings, color: Colors.white70),
+                    Icon(Icons.settings, color: context.textoSuave),
                     SizedBox(width: 12),
-                    Text('Ajustes', style: TextStyle(color: Colors.white)),
+                    Text('Ajustes', style: TextStyle(color: context.texto)),
                   ],
                 ),
               ),
@@ -152,8 +160,8 @@ String get nombreUsuario => Sesion.nombreCompleto;
                 children: [
                   Text(
                     nombreUsuario,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: context.texto,
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
                     ),

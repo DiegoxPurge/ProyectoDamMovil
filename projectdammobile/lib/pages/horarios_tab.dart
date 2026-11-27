@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:projectdammobile/services/tema.dart';
 import 'package:projectdammobile/services/horario_service.dart';
 import 'package:projectdammobile/services/sesion.dart';
 
@@ -84,13 +85,13 @@ class _HorariosTabState extends State<HorariosTab> {
                   height: 40,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: _dia == i ? _morado : Colors.white.withValues(alpha: .08),
+                    color: _dia == i ? _morado : context.texto.withValues(alpha: .08),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
                     _letras[i],
                     style: TextStyle(
-                      color: Colors.white,
+                      color: _dia == i ? Colors.white : context.texto,
                       fontWeight: _dia == i ? FontWeight.bold : FontWeight.normal,
                     ),
                   ),
@@ -167,9 +168,9 @@ class _HorariosTabState extends State<HorariosTab> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
+                Text(
                   'No se pudo cargar el horario',
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(color: context.texto),
                 ),
                 const SizedBox(height: 12),
                 FilledButton(onPressed: _recargar, child: const Text('Reintentar')),
@@ -193,8 +194,8 @@ class _HorariosTabState extends State<HorariosTab> {
                 children: [
                   Text(
                     _nombresDia[_dia],
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: context.texto,
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
                     ),
@@ -209,12 +210,12 @@ class _HorariosTabState extends State<HorariosTab> {
               _selectorDias(),
               const SizedBox(height: 16),
               if (delDia.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.only(top: 40),
+                Padding(
+                  padding: const EdgeInsets.only(top: 40),
                   child: Center(
                     child: Text(
                       'No tienes clases este día',
-                      style: TextStyle(color: Colors.white54),
+                      style: TextStyle(color: context.textoSuave),
                     ),
                   ),
                 )

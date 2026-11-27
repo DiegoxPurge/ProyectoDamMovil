@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:projectdammobile/services/tema.dart';
 import 'package:projectdammobile/pages/home_pages.dart';
 import 'package:projectdammobile/services/auth_service.dart';
 import 'package:projectdammobile/services/sesion.dart';
@@ -56,7 +57,6 @@ class _LoginPageState extends State<LoginPages>{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(228, 0, 0, 0),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -70,13 +70,11 @@ class _LoginPageState extends State<LoginPages>{
                   height: 120,
                   fit: BoxFit.contain,),
                   const SizedBox(height: 16),
-                  const Text(
-                    
+                  Text(
                     'Acceso a Profesor',
                     style: TextStyle(fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white),
-                  
+                    color: context.texto),
                   ),
                   const Text(
                                       'Accede con codigo y contraseña',
@@ -90,18 +88,18 @@ class _LoginPageState extends State<LoginPages>{
 
                   TextFormField(
                     controller: _codigoController,
-                    style: const TextStyle(color: Colors.white),
+                    style: TextStyle(color: context.texto),
                     keyboardType: TextInputType.text,
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       labelText: 'Codigo',
-                      labelStyle: TextStyle(color: Colors.white),
-                      floatingLabelStyle: TextStyle(color: Colors.white),
+                      labelStyle: TextStyle(color: context.texto),
+                      floatingLabelStyle: TextStyle(color: context.texto),
                       border: const OutlineInputBorder(),
                       enabledBorder: OutlineInputBorder(
-                        borderSide: BorderSide(color: Colors.white),
+                        borderSide: BorderSide(color: context.texto),
                       ),
                       focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(color: Colors.white)
+                        borderSide: BorderSide(color: context.texto)
                       )
                     ),
                     validator: (value){
@@ -119,22 +117,22 @@ class _LoginPageState extends State<LoginPages>{
                   TextFormField(
                     controller: _passwordController,
                     obscureText: _ocultarPassword,
-                    style: const TextStyle(color: Colors.white),
-                    cursorColor: Colors.white,
+                    style: TextStyle(color: context.texto),
+                    cursorColor: context.texto,
                     decoration: InputDecoration(
                       labelText: 'Contraseña',
-                      labelStyle: TextStyle(color: Colors.white),
+                      labelStyle: TextStyle(color: context.texto),
                       border: const OutlineInputBorder(),
                       enabledBorder: OutlineInputBorder(
-                        borderSide: BorderSide(color: Colors.white),
+                        borderSide: BorderSide(color: context.texto),
                       ),
                       focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(color: Colors.white, width: 2),
+                        borderSide: BorderSide(color: context.texto, width: 2),
                       ),
                       suffixIcon: IconButton(
                         icon: Icon(
                           _ocultarPassword ? Icons.visibility_off : Icons.visibility,
-                          color: Colors.white,
+                          color: context.texto,
                         ),
                         onPressed: (){
                           setState(() {
