@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:projectdammobile/services/bloqueo_services.dart';
+import 'package:projectdammobile/services/calendario_escolar_datos.dart';
 import 'package:projectdammobile/services/tema.dart';
 import 'package:projectdammobile/widgets/barra_navegacion.dart';
 
@@ -20,6 +22,10 @@ class _SeleccionarDiasPagesState extends State<SeleccionarDiasPages> {
   late final DateTime _hoy;
   late DateTime _mesVisible;
   final Set<DateTime> _seleccionados = {};
+  final Set<DateTime> _bloqueados = {};
+  final Map<DateTime, Color> _festivos = CalendarioEscolarDatos.diasFestivos;
+  bool _cargandoBloqueos = true;
+  String? _errorBloqueos;
 
   @override
   void initState() {
@@ -27,6 +33,31 @@ class _SeleccionarDiasPagesState extends State<SeleccionarDiasPages> {
     final ahora = DateTime.now();
     _hoy = DateTime(ahora.year, ahora.month, ahora.day);
     _mesVisible = DateTime(_hoy.year, _hoy.month);
+    _cargarBloqueos();
+  }
+
+  Future<void> _cargarBloqueos() async {
+    setState(() {
+      _cargandoBloqueos = true;
+      _errorBloqueos = null;
+    });
+    try {
+      final dias = await BloqueoService().diasBloqueados();
+      if (!mounted) return;
+      setState(() {
+        _bloqueados
+          ..clear()
+          ..addAll(dias);
+        _seleccionados.removeWhere(_bloqueados.contains);
+        _cargandoBloqueos = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _errorBloqueos = 'No se pudieron cargar los días bloqueados';
+        _cargandoBloqueos = false;
+      });
+    }
   }
 
   bool get _puedeIrAtras => _mesVisible.isAfter(DateTime(_hoy.year, _hoy.month));
@@ -60,24 +91,46 @@ class _SeleccionarDiasPagesState extends State<SeleccionarDiasPages> {
     final dia = DateTime(_mesVisible.year, _mesVisible.month, numero);
     final pasado = dia.isBefore(_hoy);
     final seleccionado = _seleccionados.contains(dia);
+    final bloqueado = _bloqueados.contains(dia);
+    final festivo = _festivos[dia];
+    final finDeSemana =
+        dia.weekday == DateTime.saturday || dia.weekday == DateTime.sunday;
     final esHoy = dia == _hoy;
+    final noSeleccionable = pasado || bloqueado || finDeSemana || festivo != null;
+
+    Color colorFondo = Colors.transparent;
+    Color colorTexto = context.texto;
+
+    if (bloqueado) {
+      colorFondo = Colors.red;
+      colorTexto = Colors.white;
+    } else if (festivo != null) {
+      colorFondo = festivo;
+      colorTexto = festivo.computeLuminance() > 0.5 ? Colors.black87 : Colors.white;
+    } else if (finDeSemana) {
+      colorFondo = Colors.grey.withValues(alpha: .35);
+      colorTexto = Colors.grey;
+    } else if (seleccionado) {
+      colorFondo = _morado;
+      colorTexto = Colors.white;
+    } else if (pasado) {
+      colorTexto = context.texto.withValues(alpha: .25);
+    }
 
     return GestureDetector(
-      onTap: pasado ? null : () => _alternarDia(dia),
+      onTap: noSeleccionable ? null : () => _alternarDia(dia),
       child: Container(
         margin: const EdgeInsets.all(3),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: seleccionado ? _morado : Colors.transparent,
+          color: colorFondo,
           shape: BoxShape.circle,
           border: esHoy ? Border.all(color: Colors.amber, width: 2) : null,
         ),
         child: Text(
           '$numero',
           style: TextStyle(
-            color: seleccionado
-                ? Colors.white
-                : (pasado ? context.texto.withValues(alpha: .25) : context.texto),
+            color: colorTexto,
             fontWeight: seleccionado ? FontWeight.bold : FontWeight.normal,
           ),
         ),
@@ -85,9 +138,62 @@ class _SeleccionarDiasPagesState extends State<SeleccionarDiasPages> {
     );
   }
 
+  Widget _puntoLeyenda(Color color, String texto) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 14,
+          height: 14,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 8),
+        Text(
+          texto,
+          style: TextStyle(color: context.textoSuave, fontSize: 12),
+        ),
+      ],
+    );
+  }
+
+  Widget _estadoBloqueos() {
+    if (_cargandoBloqueos) {
+      return Text(
+        'Cargando días bloqueados...',
+        style: TextStyle(color: context.textoSuave, fontSize: 12),
+      );
+    }
+    if (_errorBloqueos != null) {
+      return Row(
+        children: [
+          Expanded(
+            child: Text(
+              _errorBloqueos!,
+              style: const TextStyle(color: Colors.red, fontSize: 12),
+            ),
+          ),
+          TextButton(
+            onPressed: _cargarBloqueos,
+            child: const Text('Reintentar'),
+          ),
+        ],
+      );
+    }
+    return Wrap(
+      spacing: 16,
+      runSpacing: 4,
+      children: [
+        _puntoLeyenda(Colors.red, 'Día bloqueado'),
+        _puntoLeyenda(Colors.grey, 'Fin de semana'),
+        _puntoLeyenda(CalendarioEscolarDatos.cVacances, 'Vacaciones y festivos'),
+        _puntoLeyenda(CalendarioEscolarDatos.cLocals, 'Festivo local'),
+      ],
+    );
+  }
+
   Widget _calendario() {
     final primerDia = DateTime(_mesVisible.year, _mesVisible.month, 1);
-    final huecos = primerDia.weekday - 1; // lunes = 1
+    final huecos = primerDia.weekday - 1;
     final diasMes = DateTime(_mesVisible.year, _mesVisible.month + 1, 0).day;
 
     return Container(
@@ -172,7 +278,9 @@ class _SeleccionarDiasPagesState extends State<SeleccionarDiasPages> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _calendario(),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 8),
+                      _estadoBloqueos(),
+                      const SizedBox(height: 12),
                       Text(
                         'Días seleccionados (${ordenados.length})',
                         style: TextStyle(

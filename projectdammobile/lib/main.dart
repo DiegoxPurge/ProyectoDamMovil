@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:projectdammobile/pages/detallesUsuario_pages.dart';
+import 'package:projectdammobile/pages/home_pages.dart';
+import 'package:projectdammobile/pages/login_pages.dart';
 import 'package:projectdammobile/pages/splash_screen.dart';
 import 'package:projectdammobile/services/tema.dart';
 
@@ -30,7 +33,7 @@ class MyApp extends StatelessWidget {
             brightness: Brightness.dark,
             scaffoldBackgroundColor: const Color(0xE4000000),
           ),
-          home: const SplashScreen(),
+          home: const LoginPages()
         );
       },
     );
